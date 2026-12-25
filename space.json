@@ -1,0 +1,8 @@
+{
+  "description": "一个无限画布 AI 视频创作空间，用于剧本、分镜、角色与场景资产、图片和视频节点管理与提示词打包。",
+  "entry": "client/dist/index.html",
+  "name": "无限画布创作空间",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "wu-xian-hua-bu-chuang-zuo-kong-jian"
+}

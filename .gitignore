@@ -1,0 +1,30 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-cvm/
+.space-build/
+.space-build-cloudflare/
+.space-build-cvm/
+.bun-cache/
+*.tsbuildinfo
+.tsbuildinfo*
+
+# Local data — never commit user projects, media, or databases
+app.db
+app.db-shm
+app.db-wal
+*.db
+*.db-shm
+*.db-wal
+blobs/
+audits/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editor
+.DS_Store

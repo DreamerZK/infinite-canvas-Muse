@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <title>无限画布创作空间</title>
+    <!-- Boot splash: painted before the JS bundle arrives so a slow phone
+         WebView never shows a plain black screen. React replaces this
+         markup when the app mounts; the watchdog below offers a reload
+         if the bundle never gets there. -->
+    <style>
+      html, body { margin: 0; background: #0a0a0c; }
+      #boot-splash {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 14px;
+        background: #0a0a0c; color: #f4f4f6;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        text-align: center; padding: 24px; box-sizing: border-box;
+      }
+      #boot-splash .boot-logo {
+        width: 52px; height: 52px; border-radius: 16px; background: #fff; color: #000;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 24px; font-weight: 700;
+      }
+      #boot-splash .boot-title { font-size: 17px; font-weight: 600; }
+      #boot-splash .boot-sub { font-size: 13px; color: #a7a7b4; }
+      #boot-splash .boot-spinner {
+        width: 26px; height: 26px; border-radius: 50%;
+        border: 3px solid rgba(255,255,255,.15); border-top-color: #fff;
+        animation: boot-spin 0.9s linear infinite;
+      }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { #boot-splash .boot-spinner { animation: none; } }
+      #boot-slow { display: none; flex-direction: column; align-items: center; gap: 10px; }
+      #boot-slow p { margin: 0; font-size: 13px; color: #a7a7b4; max-width: 300px; line-height: 1.6; }
+      #boot-slow button {
+        border: 0; border-radius: 999px; padding: 11px 22px; font-size: 14px;
+        background: #fff; color: #000; font-weight: 600; cursor: pointer;
+      }
+      #boot-slow button.boot-ghost { background: #26262f; color: #f4f4f6; }
+    </style>
+    <script src="./src/main.tsx" type="module"></script>
+  </head>
+  <body>
+    <div data-generated-space-root="">
+      <div id="boot-splash" role="status" aria-label="正在打开无限画布创作空间">
+        <div class="boot-logo" aria-hidden="true">画</div>
+        <div class="boot-title">无限画布创作空间</div>
+        <div class="boot-spinner" aria-hidden="true"></div>
+        <div class="boot-sub">正在打开…</div>
+        <div id="boot-slow">
+          <p>打开得有点慢，可能是网络或上次的项目状态卡住了。你的项目都还在，可以重新加载试试。</p>
+          <button type="button" onclick="location.reload()">重新加载</button>
+          <button type="button" class="boot-ghost" onclick="try{localStorage.removeItem('canvas-space-project')}catch(e){}location.reload()">回到项目首页</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      // If the app bundle has not mounted in 15s, surface recovery actions
+      // instead of leaving a silent black screen. Once React mounts it
+      // replaces the splash, so this becomes a no-op.
+      setTimeout(function () {
+        var slow = document.getElementById("boot-slow");
+        if (slow && document.getElementById("boot-splash")) slow.style.display = "flex";
+      }, 15000);
+    </script>
+  </body>
+</html>
